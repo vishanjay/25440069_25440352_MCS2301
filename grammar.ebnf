@@ -1,0 +1,27 @@
+(* MiniLang, d1 = 9 and d2 = 2. The start symbol is Expr.
+   INT and IDENT are lexer tokens. INT is one or more decimal digits.
+   IDENT starts with an ASCII letter and continues with ASCII letters,
+   digits or underscores. All quoted words, including max, are reserved.
+   Whitespace and # comments to the end of a line are ignored. *)
+
+Expr = "let", IDENT, "=", Expr, "in", Expr
+     | "let", "fun", IDENT, "(", IDENT, ")", "=", Expr, "in", Expr
+     | "if", Expr, "then", Expr, "else", Expr
+     | Or ;
+
+Or  = Or, "or", And | And ;
+And = And, "and", Not | Not ;
+Not = "not", Not | Comparison ;
+
+(* A comparison can occur at most once without parentheses. *)
+Comparison = Sum, [ ("<" | "==" | "<=" | "!="), Sum ] ;
+
+Sum     = Sum, ("+" | "-"), Product | Product ;
+Product = Product, ("*" | "/"), Power | Power ;
+Power   = Power, "^", Atom | Atom ;
+
+Atom = INT | "true" | "false"
+     | IDENT, [ "(", Expr, ")" ]
+     | "max", "(", Expr, ",", Expr, ")"
+     | "(", Expr, ")" ;
+
