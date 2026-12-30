@@ -6,19 +6,19 @@
 # expect dynamic: 51
 2 ^ 3 ^ 2 - 4 - 1 * 9
 
-$ python minilang.py ast tests\custom\01_power.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\01_power.ml
 (- (- (^ (^ 2 3) 2) 4) (* 1 9))
 [PASS] expected: (- (- (^ (^ 2 3) 2) 4) (* 1 9))
 
-$ python minilang.py check tests\custom\01_power.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\01_power.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\custom\01_power.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\01_power.ml --scope=static
 51
 [PASS] expected: 51
 
-$ python minilang.py run tests\custom\01_power.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\01_power.ml --scope=dynamic
 51
 [PASS] expected: 51
 
@@ -30,19 +30,19 @@ $ python minilang.py run tests\custom\01_power.ml --scope=dynamic
 # expect dynamic: true
 1 + 2 <= 3 and 4 != 5
 
-$ python minilang.py ast tests\custom\02_comparisons.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\02_comparisons.ml
 (and (<= (+ 1 2) 3) (!= 4 5))
 [PASS] expected: (and (<= (+ 1 2) 3) (!= 4 5))
 
-$ python minilang.py check tests\custom\02_comparisons.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\02_comparisons.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\custom\02_comparisons.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\02_comparisons.ml --scope=static
 true
 [PASS] expected: true
 
-$ python minilang.py run tests\custom\02_comparisons.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\02_comparisons.ml --scope=dynamic
 true
 [PASS] expected: true
 
@@ -54,19 +54,19 @@ true
 # expect dynamic: 6
 max(1 + 2, 3) * 2
 
-$ python minilang.py ast tests\custom\03_max.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\03_max.ml
 (* (max (+ 1 2) 3) 2)
 [PASS] expected: (* (max (+ 1 2) 3) 2)
 
-$ python minilang.py check tests\custom\03_max.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\03_max.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\custom\03_max.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\03_max.ml --scope=static
 6
 [PASS] expected: 6
 
-$ python minilang.py run tests\custom\03_max.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\03_max.ml --scope=dynamic
 6
 [PASS] expected: 6
 
@@ -75,7 +75,7 @@ $ python minilang.py run tests\custom\03_max.ml --scope=dynamic
 # expect ast: PARSE ERROR at 3:8
 1 <= 2 != 3
 
-$ python minilang.py ast tests\custom\04_chained_comparison.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\04_chained_comparison.ml
 PARSE ERROR at 3:8: expected end of comparison
 [PASS] expected: PARSE ERROR at 3:8
 
@@ -84,7 +84,7 @@ PARSE ERROR at 3:8: expected end of comparison
 # expect ast: PARSE ERROR at 3:7: expected ,
 max(1 2)
 
-$ python minilang.py ast tests\custom\05_max_missing_comma.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\05_max_missing_comma.ml
 PARSE ERROR at 3:7: expected ,
 [PASS] expected: PARSE ERROR at 3:7: expected ,
 
@@ -94,11 +94,11 @@ PARSE ERROR at 3:7: expected ,
 # expect check: TYPE ERROR: != requires matching types, got bool and int
 true != 1
 
-$ python minilang.py ast tests\custom\06_mixed_inequality.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\06_mixed_inequality.ml
 (!= true 1)
 [PASS] expected: (!= true 1)
 
-$ python minilang.py check tests\custom\06_mixed_inequality.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\06_mixed_inequality.ml
 TYPE ERROR: != requires matching types, got bool and int
 [PASS] expected: TYPE ERROR: != requires matching types, got bool and int
 
@@ -108,11 +108,11 @@ TYPE ERROR: != requires matching types, got bool and int
 # expect check: TYPE ERROR: argument of 'inc' requires int, got bool
 let fun inc(n) = n + 1 in inc(false)
 
-$ python minilang.py ast tests\custom\07_boolean_argument.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\07_boolean_argument.ml
 (fun inc n (+ n 1) (call inc false))
 [PASS] expected: (fun inc n (+ n 1) (call inc false))
 
-$ python minilang.py check tests\custom\07_boolean_argument.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\07_boolean_argument.ml
 TYPE ERROR: argument of 'inc' requires int, got bool
 [PASS] expected: TYPE ERROR: argument of 'inc' requires int, got bool
 
@@ -126,19 +126,19 @@ let x = 3 in
 let x = x <= 4 in
 if x != false then max(2, 5) else 0
 
-$ python minilang.py ast tests\custom\08_shadowing.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\08_shadowing.ml
 (let x 3 (let x (<= x 4) (if (!= x false) (max 2 5) 0)))
 [PASS] expected: (let x 3 (let x (<= x 4) (if (!= x false) (max 2 5) 0)))
 
-$ python minilang.py check tests\custom\08_shadowing.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\08_shadowing.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\custom\08_shadowing.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\08_shadowing.ml --scope=static
 5
 [PASS] expected: 5
 
-$ python minilang.py run tests\custom\08_shadowing.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\08_shadowing.ml --scope=dynamic
 5
 [PASS] expected: 5
 
@@ -153,19 +153,19 @@ let fun clamp(n) = max(n, floor) in
 let floor = 3 in
 clamp(floor + 1)
 
-$ python minilang.py ast tests\custom\09_scope_floor.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\09_scope_floor.ml
 (let floor 10 (fun clamp n (max n floor) (let floor 3 (call clamp (+ floor 1)))))
 [PASS] expected: (let floor 10 (fun clamp n (max n floor) (let floor 3 (call clamp (+ floor 1)))))
 
-$ python minilang.py check tests\custom\09_scope_floor.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\09_scope_floor.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\custom\09_scope_floor.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\09_scope_floor.ml --scope=static
 10
 [PASS] expected: 10
 
-$ python minilang.py run tests\custom\09_scope_floor.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\09_scope_floor.ml --scope=dynamic
 4
 [PASS] expected: 4
 
@@ -180,19 +180,19 @@ let fun score(points) = points + bonus in
 let fun award(bonus) = score(10) in
 award(5)
 
-$ python minilang.py ast tests\custom\10_scope_bonus.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\10_scope_bonus.ml
 (let bonus 1 (fun score points (+ points bonus) (fun award bonus (call score 10) (call award 5))))
 [PASS] expected: (let bonus 1 (fun score points (+ points bonus) (fun award bonus (call score 10) (call award 5))))
 
-$ python minilang.py check tests\custom\10_scope_bonus.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\10_scope_bonus.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\custom\10_scope_bonus.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\10_scope_bonus.ml --scope=static
 11
 [PASS] expected: 11
 
-$ python minilang.py run tests\custom\10_scope_bonus.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\10_scope_bonus.ml --scope=dynamic
 15
 [PASS] expected: 15
 
@@ -204,19 +204,19 @@ $ python minilang.py run tests\custom\10_scope_bonus.ml --scope=dynamic
 # expect dynamic: RUNTIME ERROR: division by zero
 let x = 3 in 12 / (x - 3)
 
-$ python minilang.py ast tests\custom\11_division_by_zero.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\11_division_by_zero.ml
 (let x 3 (/ 12 (- x 3)))
 [PASS] expected: (let x 3 (/ 12 (- x 3)))
 
-$ python minilang.py check tests\custom\11_division_by_zero.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\11_division_by_zero.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\custom\11_division_by_zero.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\11_division_by_zero.ml --scope=static
 RUNTIME ERROR: division by zero
 [PASS] expected: RUNTIME ERROR: division by zero
 
-$ python minilang.py run tests\custom\11_division_by_zero.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\11_division_by_zero.ml --scope=dynamic
 RUNTIME ERROR: division by zero
 [PASS] expected: RUNTIME ERROR: division by zero
 
@@ -228,19 +228,19 @@ RUNTIME ERROR: division by zero
 # expect dynamic: RUNTIME ERROR: negative exponent
 2 ^ (0 - 1)
 
-$ python minilang.py ast tests\custom\12_negative_exponent.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\12_negative_exponent.ml
 (^ 2 (- 0 1))
 [PASS] expected: (^ 2 (- 0 1))
 
-$ python minilang.py check tests\custom\12_negative_exponent.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\12_negative_exponent.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\custom\12_negative_exponent.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\12_negative_exponent.ml --scope=static
 RUNTIME ERROR: negative exponent
 [PASS] expected: RUNTIME ERROR: negative exponent
 
-$ python minilang.py run tests\custom\12_negative_exponent.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\12_negative_exponent.ml --scope=dynamic
 RUNTIME ERROR: negative exponent
 [PASS] expected: RUNTIME ERROR: negative exponent
 
@@ -252,19 +252,19 @@ RUNTIME ERROR: negative exponent
 # expect dynamic: -3
 if not false then (0 - 7) / 2 else 1 / 0
 
-$ python minilang.py ast tests\custom\13_branch_and_division.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\custom\13_branch_and_division.ml
 (if (not false) (/ (- 0 7) 2) (/ 1 0))
 [PASS] expected: (if (not false) (/ (- 0 7) 2) (/ 1 0))
 
-$ python minilang.py check tests\custom\13_branch_and_division.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\custom\13_branch_and_division.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\custom\13_branch_and_division.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\13_branch_and_division.ml --scope=static
 -3
 [PASS] expected: -3
 
-$ python minilang.py run tests\custom\13_branch_and_division.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\custom\13_branch_and_division.ml --scope=dynamic
 -3
 [PASS] expected: -3
 
@@ -276,19 +276,19 @@ $ python minilang.py run tests\custom\13_branch_and_division.ml --scope=dynamic
 # expect dynamic: 17
 1 + 2 * 3 ^ 2 - 8 / 4
 
-$ python minilang.py ast tests\public\01_arithmetic.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\public\01_arithmetic.ml
 (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
 [PASS] expected: (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
 
-$ python minilang.py check tests\public\01_arithmetic.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\public\01_arithmetic.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\public\01_arithmetic.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\public\01_arithmetic.ml --scope=static
 17
 [PASS] expected: 17
 
-$ python minilang.py run tests\public\01_arithmetic.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\public\01_arithmetic.ml --scope=dynamic
 17
 [PASS] expected: 17
 
@@ -301,19 +301,19 @@ $ python minilang.py run tests\public\01_arithmetic.ml --scope=dynamic
 let x = 5 in
 if x < 10 and not (x == 3) then x * 2 else 0
 
-$ python minilang.py ast tests\public\02_let_if.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\public\02_let_if.ml
 (let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
 [PASS] expected: (let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
 
-$ python minilang.py check tests\public\02_let_if.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\public\02_let_if.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\public\02_let_if.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\public\02_let_if.ml --scope=static
 10
 [PASS] expected: 10
 
-$ python minilang.py run tests\public\02_let_if.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\public\02_let_if.ml --scope=dynamic
 10
 [PASS] expected: 10
 
@@ -330,19 +330,19 @@ if scale(2) < 10 and not (rate == 0)
 then scale(2) + 1
 else 0
 
-$ python minilang.py ast tests\public\03_scoping.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\public\03_scoping.ml
 (let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
 [PASS] expected: (let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
 
-$ python minilang.py check tests\public\03_scoping.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\public\03_scoping.ml
 OK
 [PASS] expected: OK
 
-$ python minilang.py run tests\public\03_scoping.ml --scope=static
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\public\03_scoping.ml --scope=static
 7
 [PASS] expected: 7
 
-$ python minilang.py run tests\public\03_scoping.ml --scope=dynamic
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests\public\03_scoping.ml --scope=dynamic
 0
 [PASS] expected: 0
 
@@ -352,11 +352,11 @@ $ python minilang.py run tests\public\03_scoping.ml --scope=dynamic
 # expect check: TYPE ERROR
 if 1 < 2 then 3 else false
 
-$ python minilang.py ast tests\public\04_type_error.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\public\04_type_error.ml
 (if (< 1 2) 3 false)
 [PASS] expected: (if (< 1 2) 3 false)
 
-$ python minilang.py check tests\public\04_type_error.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests\public\04_type_error.ml
 TYPE ERROR: if branches must have the same type, got int and bool
 [PASS] expected: TYPE ERROR
 
@@ -365,7 +365,7 @@ TYPE ERROR: if branches must have the same type, got int and bool
 # expect ast: PARSE ERROR at 3:11
 let x = 3 x + 1
 
-$ python minilang.py ast tests\public\05_parse_error.ml
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests\public\05_parse_error.ml
 PARSE ERROR at 3:11: expected in
 [PASS] expected: PARSE ERROR at 3:11
 
