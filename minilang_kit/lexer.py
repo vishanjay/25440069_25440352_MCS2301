@@ -7,9 +7,7 @@ column so the parser can report errors as
 Comments start with '#' and run to the end of the line (use them for the
 expected output in your test programs).
 
-The lexer recognises the tokens of every variant (% <= != , and the minus
-sign). Words such as 'xor' and 'max' are returned as IDENT tokens; if your
-variant needs one of them as a keyword, add it to VARIANT_KEYWORDS.
+For d2 = 2, max is a reserved keyword. xor remains an ordinary identifier.
 """
 import string
 from dataclasses import dataclass
@@ -19,8 +17,7 @@ from .errors import ParseError
 KEYWORDS = {"let", "in", "fun", "if", "then", "else", "true", "false",
             "and", "or", "not"}
 
-# Add 'xor' (variant 3/8) or 'max' (variant 2/7) here if you need it.
-VARIANT_KEYWORDS: set[str] = set()
+VARIANT_KEYWORDS = {"max"}
 
 # Longest operators first, so '<=' is not read as '<' followed by '='.
 # Identifiers and numbers use ASCII only, the same as the Java kit.
