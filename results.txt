@@ -1,0 +1,91 @@
+=== tests/custom\01_power.ml
+# An odd d1 makes exponentiation left-associative.
+# expect ast: (- (- (^ (^ 2 3) 2) 4) (* 1 9))
+# expect check: OK
+# expect static: 51
+# expect dynamic: 51
+2 ^ 3 ^ 2 - 4 - 1 * 9
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\01_power.ml
+(- (- (^ (^ 2 3) 2) 4) (* 1 9))
+[PASS] expected: (- (- (^ (^ 2 3) 2) 4) (* 1 9))
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests/custom\01_power.ml
+NOT IMPLEMENTED: type checker not implemented yet
+[FAIL] expected: OK
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\01_power.ml --scope=static
+NOT IMPLEMENTED: type checker not implemented yet
+[FAIL] expected: 51
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\01_power.ml --scope=dynamic
+NOT IMPLEMENTED: type checker not implemented yet
+[FAIL] expected: 51
+
+=== tests/custom\02_comparisons.ml
+# Addition binds tighter than comparison, and comparison tighter than and.
+# expect ast: (and (<= (+ 1 2) 3) (!= 4 5))
+# expect check: OK
+# expect static: true
+# expect dynamic: true
+1 + 2 <= 3 and 4 != 5
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\02_comparisons.ml
+(and (<= (+ 1 2) 3) (!= 4 5))
+[PASS] expected: (and (<= (+ 1 2) 3) (!= 4 5))
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests/custom\02_comparisons.ml
+NOT IMPLEMENTED: type checker not implemented yet
+[FAIL] expected: OK
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\02_comparisons.ml --scope=static
+NOT IMPLEMENTED: type checker not implemented yet
+[FAIL] expected: true
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\02_comparisons.ml --scope=dynamic
+NOT IMPLEMENTED: type checker not implemented yet
+[FAIL] expected: true
+
+=== tests/custom\03_max.ml
+# Each argument to max can be an expression.
+# expect ast: (* (max (+ 1 2) 3) 2)
+# expect check: OK
+# expect static: 6
+# expect dynamic: 6
+max(1 + 2, 3) * 2
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\03_max.ml
+(* (max (+ 1 2) 3) 2)
+[PASS] expected: (* (max (+ 1 2) 3) 2)
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests/custom\03_max.ml
+NOT IMPLEMENTED: type checker not implemented yet
+[FAIL] expected: OK
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\03_max.ml --scope=static
+NOT IMPLEMENTED: type checker not implemented yet
+[FAIL] expected: 6
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\03_max.ml --scope=dynamic
+NOT IMPLEMENTED: type checker not implemented yet
+[FAIL] expected: 6
+
+=== tests/custom\04_chained_comparison.ml
+# Comparisons cannot be chained. Reject the second operator.
+# expect ast: PARSE ERROR at 3:8
+1 <= 2 != 3
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\04_chained_comparison.ml
+PARSE ERROR at 3:8: expected end of comparison
+[PASS] expected: PARSE ERROR at 3:8
+
+=== tests/custom\05_max_missing_comma.ml
+# A comma must separate the two arguments.
+# expect ast: PARSE ERROR at 3:7: expected ,
+max(1 2)
+
+$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\05_max_missing_comma.ml
+PARSE ERROR at 3:7: expected ,
+[PASS] expected: PARSE ERROR at 3:7: expected ,
+
+5/14 passed
