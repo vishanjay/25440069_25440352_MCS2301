@@ -1,4 +1,4 @@
-=== tests/custom\01_power.ml
+=== tests\custom\01_power.ml
 # An odd d1 makes exponentiation left-associative.
 # expect ast: (- (- (^ (^ 2 3) 2) 4) (* 1 9))
 # expect check: OK
@@ -6,23 +6,23 @@
 # expect dynamic: 51
 2 ^ 3 ^ 2 - 4 - 1 * 9
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\01_power.ml
+$ python minilang.py ast tests\custom\01_power.ml
 (- (- (^ (^ 2 3) 2) 4) (* 1 9))
 [PASS] expected: (- (- (^ (^ 2 3) 2) 4) (* 1 9))
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests/custom\01_power.ml
-NOT IMPLEMENTED: type checker not implemented yet
-[FAIL] expected: OK
+$ python minilang.py check tests\custom\01_power.ml
+OK
+[PASS] expected: OK
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\01_power.ml --scope=static
-NOT IMPLEMENTED: type checker not implemented yet
-[FAIL] expected: 51
+$ python minilang.py run tests\custom\01_power.ml --scope=static
+51
+[PASS] expected: 51
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\01_power.ml --scope=dynamic
-NOT IMPLEMENTED: type checker not implemented yet
-[FAIL] expected: 51
+$ python minilang.py run tests\custom\01_power.ml --scope=dynamic
+51
+[PASS] expected: 51
 
-=== tests/custom\02_comparisons.ml
+=== tests\custom\02_comparisons.ml
 # Addition binds tighter than comparison, and comparison tighter than and.
 # expect ast: (and (<= (+ 1 2) 3) (!= 4 5))
 # expect check: OK
@@ -30,23 +30,23 @@ NOT IMPLEMENTED: type checker not implemented yet
 # expect dynamic: true
 1 + 2 <= 3 and 4 != 5
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\02_comparisons.ml
+$ python minilang.py ast tests\custom\02_comparisons.ml
 (and (<= (+ 1 2) 3) (!= 4 5))
 [PASS] expected: (and (<= (+ 1 2) 3) (!= 4 5))
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests/custom\02_comparisons.ml
-NOT IMPLEMENTED: type checker not implemented yet
-[FAIL] expected: OK
+$ python minilang.py check tests\custom\02_comparisons.ml
+OK
+[PASS] expected: OK
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\02_comparisons.ml --scope=static
-NOT IMPLEMENTED: type checker not implemented yet
-[FAIL] expected: true
+$ python minilang.py run tests\custom\02_comparisons.ml --scope=static
+true
+[PASS] expected: true
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\02_comparisons.ml --scope=dynamic
-NOT IMPLEMENTED: type checker not implemented yet
-[FAIL] expected: true
+$ python minilang.py run tests\custom\02_comparisons.ml --scope=dynamic
+true
+[PASS] expected: true
 
-=== tests/custom\03_max.ml
+=== tests\custom\03_max.ml
 # Each argument to max can be an expression.
 # expect ast: (* (max (+ 1 2) 3) 2)
 # expect check: OK
@@ -54,38 +54,319 @@ NOT IMPLEMENTED: type checker not implemented yet
 # expect dynamic: 6
 max(1 + 2, 3) * 2
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\03_max.ml
+$ python minilang.py ast tests\custom\03_max.ml
 (* (max (+ 1 2) 3) 2)
 [PASS] expected: (* (max (+ 1 2) 3) 2)
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py check tests/custom\03_max.ml
-NOT IMPLEMENTED: type checker not implemented yet
-[FAIL] expected: OK
+$ python minilang.py check tests\custom\03_max.ml
+OK
+[PASS] expected: OK
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\03_max.ml --scope=static
-NOT IMPLEMENTED: type checker not implemented yet
-[FAIL] expected: 6
+$ python minilang.py run tests\custom\03_max.ml --scope=static
+6
+[PASS] expected: 6
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py run tests/custom\03_max.ml --scope=dynamic
-NOT IMPLEMENTED: type checker not implemented yet
-[FAIL] expected: 6
+$ python minilang.py run tests\custom\03_max.ml --scope=dynamic
+6
+[PASS] expected: 6
 
-=== tests/custom\04_chained_comparison.ml
+=== tests\custom\04_chained_comparison.ml
 # Comparisons cannot be chained. Reject the second operator.
 # expect ast: PARSE ERROR at 3:8
 1 <= 2 != 3
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\04_chained_comparison.ml
+$ python minilang.py ast tests\custom\04_chained_comparison.ml
 PARSE ERROR at 3:8: expected end of comparison
 [PASS] expected: PARSE ERROR at 3:8
 
-=== tests/custom\05_max_missing_comma.ml
+=== tests\custom\05_max_missing_comma.ml
 # A comma must separate the two arguments.
 # expect ast: PARSE ERROR at 3:7: expected ,
 max(1 2)
 
-$ C:\Users\visha\AppData\Local\Python\pythoncore-3.15-64\python.exe minilang.py ast tests/custom\05_max_missing_comma.ml
+$ python minilang.py ast tests\custom\05_max_missing_comma.ml
 PARSE ERROR at 3:7: expected ,
 [PASS] expected: PARSE ERROR at 3:7: expected ,
 
-5/14 passed
+=== tests\custom\06_mixed_inequality.ml
+# != accepts two integers or two booleans, but not a mixed pair.
+# expect ast: (!= true 1)
+# expect check: TYPE ERROR: != requires matching types, got bool and int
+true != 1
+
+$ python minilang.py ast tests\custom\06_mixed_inequality.ml
+(!= true 1)
+[PASS] expected: (!= true 1)
+
+$ python minilang.py check tests\custom\06_mixed_inequality.ml
+TYPE ERROR: != requires matching types, got bool and int
+[PASS] expected: TYPE ERROR: != requires matching types, got bool and int
+
+=== tests\custom\07_boolean_argument.ml
+# The function body is valid, but its argument must be an integer.
+# expect ast: (fun inc n (+ n 1) (call inc false))
+# expect check: TYPE ERROR: argument of 'inc' requires int, got bool
+let fun inc(n) = n + 1 in inc(false)
+
+$ python minilang.py ast tests\custom\07_boolean_argument.ml
+(fun inc n (+ n 1) (call inc false))
+[PASS] expected: (fun inc n (+ n 1) (call inc false))
+
+$ python minilang.py check tests\custom\07_boolean_argument.ml
+TYPE ERROR: argument of 'inc' requires int, got bool
+[PASS] expected: TYPE ERROR: argument of 'inc' requires int, got bool
+
+=== tests\custom\08_shadowing.ml
+# The inner binding uses the outer integer x and shadows it with a boolean.
+# expect ast: (let x 3 (let x (<= x 4) (if (!= x false) (max 2 5) 0)))
+# expect check: OK
+# expect static: 5
+# expect dynamic: 5
+let x = 3 in
+let x = x <= 4 in
+if x != false then max(2, 5) else 0
+
+$ python minilang.py ast tests\custom\08_shadowing.ml
+(let x 3 (let x (<= x 4) (if (!= x false) (max 2 5) 0)))
+[PASS] expected: (let x 3 (let x (<= x 4) (if (!= x false) (max 2 5) 0)))
+
+$ python minilang.py check tests\custom\08_shadowing.ml
+OK
+[PASS] expected: OK
+
+$ python minilang.py run tests\custom\08_shadowing.ml --scope=static
+5
+[PASS] expected: 5
+
+$ python minilang.py run tests\custom\08_shadowing.ml --scope=dynamic
+5
+[PASS] expected: 5
+
+=== tests\custom\09_scope_floor.ml
+# The argument uses the caller's floor in both modes. The body may see 10 or 3.
+# expect ast: (let floor 10 (fun clamp n (max n floor) (let floor 3 (call clamp (+ floor 1)))))
+# expect check: OK
+# expect static: 10
+# expect dynamic: 4
+let floor = 10 in
+let fun clamp(n) = max(n, floor) in
+let floor = 3 in
+clamp(floor + 1)
+
+$ python minilang.py ast tests\custom\09_scope_floor.ml
+(let floor 10 (fun clamp n (max n floor) (let floor 3 (call clamp (+ floor 1)))))
+[PASS] expected: (let floor 10 (fun clamp n (max n floor) (let floor 3 (call clamp (+ floor 1)))))
+
+$ python minilang.py check tests\custom\09_scope_floor.ml
+OK
+[PASS] expected: OK
+
+$ python minilang.py run tests\custom\09_scope_floor.ml --scope=static
+10
+[PASS] expected: 10
+
+$ python minilang.py run tests\custom\09_scope_floor.ml --scope=dynamic
+4
+[PASS] expected: 4
+
+=== tests\custom\10_scope_bonus.ml
+# The parameter of award shadows the bonus used by score.
+# expect ast: (let bonus 1 (fun score points (+ points bonus) (fun award bonus (call score 10) (call award 5))))
+# expect check: OK
+# expect static: 11
+# expect dynamic: 15
+let bonus = 1 in
+let fun score(points) = points + bonus in
+let fun award(bonus) = score(10) in
+award(5)
+
+$ python minilang.py ast tests\custom\10_scope_bonus.ml
+(let bonus 1 (fun score points (+ points bonus) (fun award bonus (call score 10) (call award 5))))
+[PASS] expected: (let bonus 1 (fun score points (+ points bonus) (fun award bonus (call score 10) (call award 5))))
+
+$ python minilang.py check tests\custom\10_scope_bonus.ml
+OK
+[PASS] expected: OK
+
+$ python minilang.py run tests\custom\10_scope_bonus.ml --scope=static
+11
+[PASS] expected: 11
+
+$ python minilang.py run tests\custom\10_scope_bonus.ml --scope=dynamic
+15
+[PASS] expected: 15
+
+=== tests\custom\11_division_by_zero.ml
+# This expression type-checks. Evaluating the denominator produces zero.
+# expect ast: (let x 3 (/ 12 (- x 3)))
+# expect check: OK
+# expect static: RUNTIME ERROR: division by zero
+# expect dynamic: RUNTIME ERROR: division by zero
+let x = 3 in 12 / (x - 3)
+
+$ python minilang.py ast tests\custom\11_division_by_zero.ml
+(let x 3 (/ 12 (- x 3)))
+[PASS] expected: (let x 3 (/ 12 (- x 3)))
+
+$ python minilang.py check tests\custom\11_division_by_zero.ml
+OK
+[PASS] expected: OK
+
+$ python minilang.py run tests\custom\11_division_by_zero.ml --scope=static
+RUNTIME ERROR: division by zero
+[PASS] expected: RUNTIME ERROR: division by zero
+
+$ python minilang.py run tests\custom\11_division_by_zero.ml --scope=dynamic
+RUNTIME ERROR: division by zero
+[PASS] expected: RUNTIME ERROR: division by zero
+
+=== tests\custom\12_negative_exponent.ml
+# A negative integer exponent is a runtime error.
+# expect ast: (^ 2 (- 0 1))
+# expect check: OK
+# expect static: RUNTIME ERROR: negative exponent
+# expect dynamic: RUNTIME ERROR: negative exponent
+2 ^ (0 - 1)
+
+$ python minilang.py ast tests\custom\12_negative_exponent.ml
+(^ 2 (- 0 1))
+[PASS] expected: (^ 2 (- 0 1))
+
+$ python minilang.py check tests\custom\12_negative_exponent.ml
+OK
+[PASS] expected: OK
+
+$ python minilang.py run tests\custom\12_negative_exponent.ml --scope=static
+RUNTIME ERROR: negative exponent
+[PASS] expected: RUNTIME ERROR: negative exponent
+
+$ python minilang.py run tests\custom\12_negative_exponent.ml --scope=dynamic
+RUNTIME ERROR: negative exponent
+[PASS] expected: RUNTIME ERROR: negative exponent
+
+=== tests\custom\13_branch_and_division.ml
+# Only the chosen branch runs. Integer division truncates toward zero.
+# expect ast: (if (not false) (/ (- 0 7) 2) (/ 1 0))
+# expect check: OK
+# expect static: -3
+# expect dynamic: -3
+if not false then (0 - 7) / 2 else 1 / 0
+
+$ python minilang.py ast tests\custom\13_branch_and_division.ml
+(if (not false) (/ (- 0 7) 2) (/ 1 0))
+[PASS] expected: (if (not false) (/ (- 0 7) 2) (/ 1 0))
+
+$ python minilang.py check tests\custom\13_branch_and_division.ml
+OK
+[PASS] expected: OK
+
+$ python minilang.py run tests\custom\13_branch_and_division.ml --scope=static
+-3
+[PASS] expected: -3
+
+$ python minilang.py run tests\custom\13_branch_and_division.ml --scope=dynamic
+-3
+[PASS] expected: -3
+
+=== tests\public\01_arithmetic.ml
+# Precedence of + - * / and a single ^
+# expect ast: (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
+# expect check: OK
+# expect static: 17
+# expect dynamic: 17
+1 + 2 * 3 ^ 2 - 8 / 4
+
+$ python minilang.py ast tests\public\01_arithmetic.ml
+(- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
+[PASS] expected: (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
+
+$ python minilang.py check tests\public\01_arithmetic.ml
+OK
+[PASS] expected: OK
+
+$ python minilang.py run tests\public\01_arithmetic.ml --scope=static
+17
+[PASS] expected: 17
+
+$ python minilang.py run tests\public\01_arithmetic.ml --scope=dynamic
+17
+[PASS] expected: 17
+
+=== tests\public\02_let_if.ml
+# let, if, comparison and boolean operators
+# expect ast: (let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
+# expect check: OK
+# expect static: 10
+# expect dynamic: 10
+let x = 5 in
+if x < 10 and not (x == 3) then x * 2 else 0
+
+$ python minilang.py ast tests\public\02_let_if.ml
+(let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
+[PASS] expected: (let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
+
+$ python minilang.py check tests\public\02_let_if.ml
+OK
+[PASS] expected: OK
+
+$ python minilang.py run tests\public\02_let_if.ml --scope=static
+10
+[PASS] expected: 10
+
+$ python minilang.py run tests\public\02_let_if.ml --scope=dynamic
+10
+[PASS] expected: 10
+
+=== tests\public\03_scoping.ml
+# Static vs dynamic scoping (the example in the assignment brief)
+# expect ast: (let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
+# expect check: OK
+# expect static: 7
+# expect dynamic: 0
+let rate = 3 in
+let fun scale(n) = n * rate in
+let rate = 10 in
+if scale(2) < 10 and not (rate == 0)
+then scale(2) + 1
+else 0
+
+$ python minilang.py ast tests\public\03_scoping.ml
+(let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
+[PASS] expected: (let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
+
+$ python minilang.py check tests\public\03_scoping.ml
+OK
+[PASS] expected: OK
+
+$ python minilang.py run tests\public\03_scoping.ml --scope=static
+7
+[PASS] expected: 7
+
+$ python minilang.py run tests\public\03_scoping.ml --scope=dynamic
+0
+[PASS] expected: 0
+
+=== tests\public\04_type_error.ml
+# Branches of an if have different types
+# expect ast: (if (< 1 2) 3 false)
+# expect check: TYPE ERROR
+if 1 < 2 then 3 else false
+
+$ python minilang.py ast tests\public\04_type_error.ml
+(if (< 1 2) 3 false)
+[PASS] expected: (if (< 1 2) 3 false)
+
+$ python minilang.py check tests\public\04_type_error.ml
+TYPE ERROR: if branches must have the same type, got int and bool
+[PASS] expected: TYPE ERROR
+
+=== tests\public\05_parse_error.ml
+# Missing 'in' after the let binding
+# expect ast: PARSE ERROR at 3:11
+let x = 3 x + 1
+
+$ python minilang.py ast tests\public\05_parse_error.ml
+PARSE ERROR at 3:11: expected in
+[PASS] expected: PARSE ERROR at 3:11
+
+57/57 passed
