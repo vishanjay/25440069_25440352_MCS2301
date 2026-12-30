@@ -1,51 +1,184 @@
-# MiniLang starter kit (Python)
+# MiniLang interpreter
 
-MCS2301 Principles of Programming Languages. Python 3.10 or later, standard library only.
+MCS2301 Principles of Programming Languages
 
-## What is provided
+| Group member | Index number |
+| --- | --- |
+| V D Jayasinghearachchi | 25440069 |
+| G C Samarasekara | 25440352 |
 
-| File | Contents |
-|---|---|
-| `minilang.py` | Command-line entry point (`run`, `ast`, `check`), already in the required format |
-| `minilang_kit/lexer.py` | Complete lexer with line:column positions and `#` comments |
-| `minilang_kit/ast_nodes.py` | AST node classes; `sexp()` prints the required S-expression |
-| `minilang_kit/errors.py` | `ParseError`, `TypeCheckError`, `RuntimeErrorML`, which print the required one-line messages |
-| `minilang_kit/parser.py` | Parser skeleton with token helpers (`peek`, `match`, `expect`); **you write the grammar methods** |
-| `minilang_kit/typechecker.py` | **To be written** (Task 3) |
-| `minilang_kit/interpreter.py` | **To be written** (Task 4) |
-| `run_tests.py` | Test runner; also writes `results.txt` |
-| `tests/public/` | The five public test programs |
+**Unlisted YouTube demonstration** [Add video URL]
 
-You may extend or replace any of these files.
+## Running the project
 
-## Commands
+Run these commands from the repository root with Python 3.10 or newer. The implementation uses only the standard library and requires no build step.
 
-    python minilang.py ast FILE
-    python minilang.py check FILE
-    python minilang.py run FILE --scope=static
-    python minilang.py run FILE --scope=dynamic
+```sh
+python --version
+python run_tests.py
+```
 
-Until you implement a part, the command prints `NOT IMPLEMENTED: ...`.
+The runner reads the expected outputs from the `# expect` comments in each program and regenerates `results.txt`. The full suite has 57 checks across 5 public and 13 custom programs. To run only the public tests while preserving the full results, use the following command.
 
-## Writing test programs
+```sh
+python run_tests.py tests/public --out public-results.txt
+```
 
-Put the expected output in comments at the top of each `.ml` file, one line per command:
+## Variant
 
-    # expect ast: (+ 1 (* 2 3))
-    # expect check: OK
-    # expect static: 7
-    # expect dynamic: 7
-    1 + 2 * 3
+The smaller index gives d1 = 9 and the larger gives d2 = 2. Powers group to the left, so `2 ^ 3 ^ 2` evaluates to `64`. The extra constructs are the comparisons `<=` and `!=` and the two-argument function `max`. See `grammar.ebnf` and `parse_tree.txt` for the syntax and the three required parse trees.
 
-Keys are `ast`, `check`, `static` and `dynamic`. For errors, the expected text only has to be the start of the output, so `# expect check: TYPE ERROR` accepts any type-error message, and `# expect ast: PARSE ERROR at 3:11` accepts any wording of the expected token. Comment lines count when line numbers are reported.
+## Individual test commands
 
-## Running the tests
+Use `ast` to print the abstract syntax tree, `check` to check types and `run` to evaluate in either scoping mode. A parse error stops a program before type checking. A type error stops evaluation. The two runtime error tests pass type checking and fail during evaluation as expected. An individual command that reports an expected error returns exit code 1.
 
-    python run_tests.py                 # every .ml file under tests/
-    python run_tests.py tests/public    # one folder only
+### Public programs
 
-The runner prints PASS or FAIL for each expectation and writes every command and its actual output to `results.txt`, which you submit in your repository.
+#### `01_arithmetic.ml`
 
-## Variant notes
+```sh
+python minilang.py ast tests/public/01_arithmetic.ml
+python minilang.py check tests/public/01_arithmetic.ml
+python minilang.py run tests/public/01_arithmetic.ml --scope=static
+python minilang.py run tests/public/01_arithmetic.ml --scope=dynamic
+```
 
-Your group implements two extra constructs (A from d1, B from d2; see the assignment sheet). The lexer already produces the tokens for every variant (`%`, `<=`, `!=`, `,` and `-`). The words `xor` and `max` come out as `IDENT` tokens; add the one you need to `VARIANT_KEYWORDS` in `lexer.py` if you want it treated as a keyword. `Neg` and `Max` nodes are provided for variants 0/5 and 2/7; the other variants use `BinOp`.
+#### `02_let_if.ml`
+
+```sh
+python minilang.py ast tests/public/02_let_if.ml
+python minilang.py check tests/public/02_let_if.ml
+python minilang.py run tests/public/02_let_if.ml --scope=static
+python minilang.py run tests/public/02_let_if.ml --scope=dynamic
+```
+
+#### `03_scoping.ml`
+
+```sh
+python minilang.py ast tests/public/03_scoping.ml
+python minilang.py check tests/public/03_scoping.ml
+python minilang.py run tests/public/03_scoping.ml --scope=static
+python minilang.py run tests/public/03_scoping.ml --scope=dynamic
+```
+
+#### `04_type_error.ml`
+
+```sh
+python minilang.py ast tests/public/04_type_error.ml
+python minilang.py check tests/public/04_type_error.ml
+```
+
+#### `05_parse_error.ml`
+
+```sh
+python minilang.py ast tests/public/05_parse_error.ml
+```
+
+### Custom programs
+
+#### `01_power.ml`
+
+```sh
+python minilang.py ast tests/custom/01_power.ml
+python minilang.py check tests/custom/01_power.ml
+python minilang.py run tests/custom/01_power.ml --scope=static
+python minilang.py run tests/custom/01_power.ml --scope=dynamic
+```
+
+#### `02_comparisons.ml`
+
+```sh
+python minilang.py ast tests/custom/02_comparisons.ml
+python minilang.py check tests/custom/02_comparisons.ml
+python minilang.py run tests/custom/02_comparisons.ml --scope=static
+python minilang.py run tests/custom/02_comparisons.ml --scope=dynamic
+```
+
+#### `03_max.ml`
+
+```sh
+python minilang.py ast tests/custom/03_max.ml
+python minilang.py check tests/custom/03_max.ml
+python minilang.py run tests/custom/03_max.ml --scope=static
+python minilang.py run tests/custom/03_max.ml --scope=dynamic
+```
+
+#### `04_chained_comparison.ml`
+
+```sh
+python minilang.py ast tests/custom/04_chained_comparison.ml
+```
+
+#### `05_max_missing_comma.ml`
+
+```sh
+python minilang.py ast tests/custom/05_max_missing_comma.ml
+```
+
+#### `06_mixed_inequality.ml`
+
+```sh
+python minilang.py ast tests/custom/06_mixed_inequality.ml
+python minilang.py check tests/custom/06_mixed_inequality.ml
+```
+
+#### `07_boolean_argument.ml`
+
+```sh
+python minilang.py ast tests/custom/07_boolean_argument.ml
+python minilang.py check tests/custom/07_boolean_argument.ml
+```
+
+#### `08_shadowing.ml`
+
+```sh
+python minilang.py ast tests/custom/08_shadowing.ml
+python minilang.py check tests/custom/08_shadowing.ml
+python minilang.py run tests/custom/08_shadowing.ml --scope=static
+python minilang.py run tests/custom/08_shadowing.ml --scope=dynamic
+```
+
+#### `09_scope_floor.ml`
+
+```sh
+python minilang.py ast tests/custom/09_scope_floor.ml
+python minilang.py check tests/custom/09_scope_floor.ml
+python minilang.py run tests/custom/09_scope_floor.ml --scope=static
+python minilang.py run tests/custom/09_scope_floor.ml --scope=dynamic
+```
+
+#### `10_scope_bonus.ml`
+
+```sh
+python minilang.py ast tests/custom/10_scope_bonus.ml
+python minilang.py check tests/custom/10_scope_bonus.ml
+python minilang.py run tests/custom/10_scope_bonus.ml --scope=static
+python minilang.py run tests/custom/10_scope_bonus.ml --scope=dynamic
+```
+
+#### `11_division_by_zero.ml`
+
+```sh
+python minilang.py ast tests/custom/11_division_by_zero.ml
+python minilang.py check tests/custom/11_division_by_zero.ml
+python minilang.py run tests/custom/11_division_by_zero.ml --scope=static
+python minilang.py run tests/custom/11_division_by_zero.ml --scope=dynamic
+```
+
+#### `12_negative_exponent.ml`
+
+```sh
+python minilang.py ast tests/custom/12_negative_exponent.ml
+python minilang.py check tests/custom/12_negative_exponent.ml
+python minilang.py run tests/custom/12_negative_exponent.ml --scope=static
+python minilang.py run tests/custom/12_negative_exponent.ml --scope=dynamic
+```
+
+#### `13_branch_and_division.ml`
+
+```sh
+python minilang.py ast tests/custom/13_branch_and_division.ml
+python minilang.py check tests/custom/13_branch_and_division.ml
+python minilang.py run tests/custom/13_branch_and_division.ml --scope=static
+python minilang.py run tests/custom/13_branch_and_division.ml --scope=dynamic
+```
